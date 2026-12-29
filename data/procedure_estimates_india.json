@@ -1,0 +1,306 @@
+[
+ {
+  "procedure": "Cataract unilateral",
+  "metro_corporate": [
+   50000,
+   120000
+  ],
+  "tier1_mid": [
+   25000,
+   60000
+  ],
+  "tier2_3_mid": [
+   17500,
+   42000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Normal delivery",
+  "metro_corporate": [
+   60000,
+   160000
+  ],
+  "tier1_mid": [
+   30000,
+   80000
+  ],
+  "tier2_3_mid": [
+   21000,
+   56000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "C-section",
+  "metro_corporate": [
+   100000,
+   240000
+  ],
+  "tier1_mid": [
+   50000,
+   120000
+  ],
+  "tier2_3_mid": [
+   35000,
+   84000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Appendectomy",
+  "metro_corporate": [
+   80000,
+   200000
+  ],
+  "tier1_mid": [
+   40000,
+   100000
+  ],
+  "tier2_3_mid": [
+   28000,
+   70000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Lap cholecystectomy",
+  "metro_corporate": [
+   90000,
+   220000
+  ],
+  "tier1_mid": [
+   45000,
+   110000
+  ],
+  "tier2_3_mid": [
+   31499,
+   77000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Angioplasty with stent",
+  "metro_corporate": [
+   300000,
+   700000
+  ],
+  "tier1_mid": [
+   150000,
+   350000
+  ],
+  "tier2_3_mid": [
+   105000,
+   244999
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Knee replacement",
+  "metro_corporate": [
+   360000,
+   800000
+  ],
+  "tier1_mid": [
+   180000,
+   400000
+  ],
+  "tier2_3_mid": [
+   125999,
+   280000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Dengue 3-4 day ward",
+  "metro_corporate": [
+   40000,
+   120000
+  ],
+  "tier1_mid": [
+   20000,
+   60000
+  ],
+  "tier2_3_mid": [
+   14000,
+   42000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Kidney stone RIRS",
+  "metro_corporate": [
+   120000,
+   300000
+  ],
+  "tier1_mid": [
+   60000,
+   150000
+  ],
+  "tier2_3_mid": [
+   42000,
+   105000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Hernia repair",
+  "metro_corporate": [
+   80000,
+   200000
+  ],
+  "tier1_mid": [
+   40000,
+   100000
+  ],
+  "tier2_3_mid": [
+   28000,
+   70000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Tonsillectomy",
+  "metro_corporate": [
+   50000,
+   140000
+  ],
+  "tier1_mid": [
+   25000,
+   70000
+  ],
+  "tier2_3_mid": [
+   17500,
+   49000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Hysterectomy",
+  "metro_corporate": [
+   120000,
+   300000
+  ],
+  "tier1_mid": [
+   60000,
+   150000
+  ],
+  "tier2_3_mid": [
+   42000,
+   105000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Hip replacement",
+  "metro_corporate": [
+   400000,
+   900000
+  ],
+  "tier1_mid": [
+   200000,
+   450000
+  ],
+  "tier2_3_mid": [
+   140000,
+   315000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Coronary bypass",
+  "metro_corporate": [
+   500000,
+   1200000
+  ],
+  "tier1_mid": [
+   250000,
+   600000
+  ],
+  "tier2_3_mid": [
+   175000,
+   420000
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Pneumonia ward stay",
+  "metro_corporate": [
+   60000,
+   180000
+  ],
+  "tier1_mid": [
+   30000,
+   90000
+  ],
+  "tier2_3_mid": [
+   21000,
+   62999
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "procedure": "Fracture fixation",
+  "metro_corporate": [
+   120000,
+   360000
+  ],
+  "tier1_mid": [
+   60000,
+   180000
+  ],
+  "tier2_3_mid": [
+   42000,
+   125999
+  ],
+  "note": "Approximate planning band only, not tariff. CGHS/PM-JAY public rates are usually lower floors; private hospitals vary by complexity.",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ }
+]

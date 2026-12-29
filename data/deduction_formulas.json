@@ -1,0 +1,26 @@
+{
+ "room_rent": {
+  "formula": "eligible = limit/actual; associated charges reduced in same proportion, exclusions vary by wording",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ "copay": {
+  "formula": "patient pays copay% of admissible amount",
+  "verification_status": "needs_manual_check",
+  "source_url": "",
+  "last_verified": "pending_owner_check"
+ },
+ "sub_limit": {
+  "formula": "payable capped at disease sub-limit",
+  "verification_status": "needs_manual_check",
+  "source_url": "",
+  "last_verified": "pending_owner_check"
+ },
+ "deductible": {
+  "formula": "patient pays first deductible amount",
+  "verification_status": "needs_manual_check",
+  "source_url": "",
+  "last_verified": "pending_owner_check"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "steps": [
+  "Hospital billing desk clarification",
+  "Insurer/TPA reconsideration with documents",
+  "Insurer GRO",
+  "Bima Bharosa after 14 days or unsatisfactory response - https://bimabharosa.irdai.gov.in/",
+  "Insurance Ombudsman eligible claims up to Rs 50 lakh - https://www.cioins.co.in/"
+ ],
+ "documents": [
+  "Discharge summary",
+  "Itemized final bill",
+  "Payment receipts",
+  "Policy copy/CIS",
+  "Claim rejection/deduction letter",
+  "Prescriptions/reports",
+  "Implant sticker/batch if applicable"
+ ],
+ "source_url": "https://irdai.gov.in/",
+ "last_verified": "pending_owner_check",
+ "verification_status": "needs_manual_check"
+}

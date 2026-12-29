@@ -1,0 +1,50 @@
+[
+ {
+  "rule": "duplicate",
+  "severity": "High",
+  "description": "Same item+amount repeated",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "rule": "arithmetic",
+  "severity": "High",
+  "description": "Qty x rate != amount or sum != total",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "rule": "vague",
+  "severity": "Medium",
+  "description": "Miscellaneous/other/consumables lump sum",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "rule": "unbundling",
+  "severity": "Medium",
+  "description": "Package plus separate OT/room/surgeon",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "rule": "non_payable",
+  "severity": "Medium",
+  "description": "Matches non-payable dictionary",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "rule": "room_rent",
+  "severity": "High",
+  "description": "Actual room rent above limit triggers proportionate deduction",
+  "source_url": "",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ }
+]

@@ -1,0 +1,537 @@
+[
+ {
+  "item": "Gloves",
+  "aliases": [
+   "gloves",
+   "examination gloves",
+   "surgical gloves"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Cotton",
+  "aliases": [
+   "cotton",
+   "absorbent cotton"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "PPE Kit",
+  "aliases": [
+   "ppe",
+   "ppe kit",
+   "personal protective"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Admission Kit",
+  "aliases": [
+   "admission kit",
+   "admission charges kit"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Nebulizer Mask",
+  "aliases": [
+   "nebulizer mask",
+   "nebuliser mask",
+   "oxygen mask"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Urine Bag",
+  "aliases": [
+   "urine bag",
+   "uro bag",
+   "urine collection"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Thermometer",
+  "aliases": [
+   "thermometer"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Medical Records",
+  "aliases": [
+   "medical records",
+   "record charges",
+   "documentation charges"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Registration Charge",
+  "aliases": [
+   "registration",
+   "registration charge"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Attendant Pass",
+  "aliases": [
+   "attendant pass",
+   "attendant charges"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Housekeeping",
+  "aliases": [
+   "housekeeping",
+   "laundry"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Surgical Blade",
+  "aliases": [
+   "surgical blade",
+   "blade"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Gauze",
+  "aliases": [
+   "gauze",
+   "gauze piece"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Bandage",
+  "aliases": [
+   "bandage",
+   "crepe bandage"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Catheter",
+  "aliases": [
+   "catheter",
+   "foley"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Syringe",
+  "aliases": [
+   "syringe",
+   "disposable syringe"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Disinfectant",
+  "aliases": [
+   "disinfectant",
+   "betadine",
+   "spirit"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Sanitizer",
+  "aliases": [
+   "sanitizer",
+   "hand sanitizer"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Mask",
+  "aliases": [
+   "face mask",
+   "3 ply mask",
+   "n95"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Apron",
+  "aliases": [
+   "apron",
+   "disposable apron"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Shoe Cover",
+  "aliases": [
+   "shoe cover",
+   "shoe covers"
+  ],
+  "irdai_list_general": "List I",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Bed Sheet",
+  "aliases": [
+   "bed sheet",
+   "bedsheet",
+   "disposable sheet"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Diaper",
+  "aliases": [
+   "diaper",
+   "adult diaper"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Under Pad",
+  "aliases": [
+   "under pad",
+   "underpad",
+   "bed pad"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Tissue Paper",
+  "aliases": [
+   "tissue",
+   "tissue paper"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Toiletries",
+  "aliases": [
+   "toiletries",
+   "soap",
+   "shampoo",
+   "toothpaste"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Food for Attendant",
+  "aliases": [
+   "attendant food",
+   "guest meal"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Telephone Charges",
+  "aliases": [
+   "telephone",
+   "phone charges"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "TV Charges",
+  "aliases": [
+   "tv charges",
+   "television"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Birth Certificate",
+  "aliases": [
+   "birth certificate"
+  ],
+  "irdai_list_general": "List IV",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Death Certificate",
+  "aliases": [
+   "death certificate"
+  ],
+  "irdai_list_general": "List IV",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Ambulance Collar",
+  "aliases": [
+   "cervical collar"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Splint",
+  "aliases": [
+   "splint"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Oxygen Cylinder Handling",
+  "aliases": [
+   "cylinder handling",
+   "oxygen handling"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Blood Grouping Card",
+  "aliases": [
+   "blood grouping card"
+  ],
+  "irdai_list_general": "List IV",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Incontinence Pad",
+  "aliases": [
+   "incontinence pad"
+  ],
+  "irdai_list_general": "List II",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Mouth Freshener",
+  "aliases": [
+   "mouth freshener"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ },
+ {
+  "item": "Mineral Water",
+  "aliases": [
+   "mineral water",
+   "drinking water"
+  ],
+  "irdai_list_general": "List III",
+  "why_flagged": "Typically non-payable under standard policy terms unless a consumables/non-payable rider applies.",
+  "consumables_rider_note": "If your policy has a consumables rider, this may be covered - check policy wording.",
+  "what_to_ask_hospital": "Please share itemized breakup and policy clause reference for this charge.",
+  "source_url": "https://irdai.gov.in/",
+  "last_verified": "pending_owner_check",
+  "verification_status": "needs_manual_check"
+ }
+]
