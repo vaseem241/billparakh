@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SahiBill — Hospital Bill Red-Flag Checker India</title><meta name="description" content="Free zero-upload hospital bill checker for Indian families: non-payable items, duplicates, room-rent deduction, dispute letters. Bill never leaves your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://www.google-analytics.com; worker-src blob:; object-src 'none'; base-uri 'self'">
+<link rel="stylesheet" href="styles.css"><link rel="icon" href="favicon.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SahiBill","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head><body>
+<header><h1>SahiBill</h1><p>Hospital bill red-flag checker for Indian families. <b>Zero upload:</b> your bill is checked only in this browser. Works offline after loading — try airplane mode. Educational self-check only, not legal, medical or financial advice.</p>
+<button class="danger noprint" onclick="clearAll()">Clear All Data Now</button></header>
+<main>
+<section><h2>1. Enter your bill</h2>
+<button onclick="document.getElementById('rows').innerHTML='';SAMPLE.forEach(addRow);document.getElementById('printedTotal').value=37500;runAudit()">Try Sample Fictional Bill</button>
+<p><label>PDF or photo (read locally, 15 MB cap)<input type="file" accept=".pdf,image/*" onchange="handleFile(this)"></label><span id="fileStatus" class="small"></span></p>
+<label>Paste bill rows<textarea id="paste" rows="5" placeholder="Gloves 500&#10;CBC test 600"></textarea></label>
+<button class="secondary" onclick="parsePaste()">Use pasted rows</button>
+<table><thead><tr><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Amount ₹</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<button class="secondary" onclick="addRow()">+ Add row</button></section>
+
+<section><h2>2. Policy quick settings</h2><div class="grid">
+<label>Room rent limit ₹/day<input id="roomLimit" type="number" value="4000"></label>
+<label>Actual room rent ₹/day<input id="actualRoom" type="number" value="6000"></label>
+<label>Printed bill total ₹<input id="printedTotal" type="number"></label>
+<label>Consumables rider?<select id="rider"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Hospital network<select id="network"><option>Network</option><option>Non-network</option><option>Not sure</option></select></label>
+<label>Bill type<select id="billType"><option>Open bill</option><option>Package</option><option>Not sure</option></select></label></div>
+<button onclick="runAudit()">Check My Bill</button>
+<div class="score" id="score"></div><div id="flags"></div>
+<p class="small">Missing docs checklist: discharge summary, itemized final bill, receipts, policy/CIS, deduction letter, prescriptions/reports, implant sticker if applicable.</p></section>
+
+<section><h2>Room-rent proportionate deduction calculator</h2><div class="grid">
+<label>Eligible limit ₹<input id="cLimit" type="number" value="4000"></label><label>Actual rent ₹<input id="cActual" type="number" value="6000"></label>
+<label>Associated charges ₹<input id="cAssoc" type="number" value="54000"></label><label>Excluded items ₹<input id="cExcl" type="number" value="0"></label></div>
+<button onclick="calcRoom()">Calculate</button><p id="roomOut"></p></section>
+
+<section><h2>Co-pay / sub-limit / deductible estimator</h2><div class="grid">
+<label>Bill ₹<input id="pBill" type="number" value="100000"></label><label>Co-pay %<input id="pCopay" type="number" value="10"></label>
+<label>Sub-limit ₹ (0 = none)<input id="pSub" type="number" value="0"></label><label>Deductible ₹<input id="pDed" type="number" value="0"></label></div>
+<button onclick="calcCopay()">Estimate</button><p id="copayOut"></p></section>
+
+<section><h2>Dispute letter generator</h2>
+<label>Letter type<select id="letterType"><option value="hospital">Hospital billing clarification</option><option value="insurer">Insurer/TPA reconsideration</option><option value="bima">Bima Bharosa summary</option><option value="ombudsman">Ombudsman packet checklist</option></select></label>
+<button onclick="letter()">Generate letter</button>
+<button class="secondary" onclick="navigator.clipboard.writeText(document.getElementById('letterOut').value)">Copy</button>
+<button class="secondary" onclick="window.print()">Print / Save PDF</button>
+<textarea id="letterOut" rows="12"></textarea>
+<h3>Escalation path</h3><ol><li>Hospital billing desk</li><li>Insurer/TPA reconsideration</li><li>Insurer GRO (official grievance page)</li><li>Bima Bharosa after 14 days or unsatisfactory response</li><li>Insurance Ombudsman for eligible claims up to ₹50 lakh</li></ol></section>
+
+<section><h2>Non-payable item lookup</h2><input placeholder="Search gloves, cotton, PPE…" oninput="document.querySelectorAll('#lookup tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')">
+<table><thead><tr><th>Item</th><th>General list</th><th>Why flagged</th></tr></thead><tbody id="lookup"></tbody></table>
+<p class="small">General educational mapping; exact list and rider coverage depend on policy wording. Verify before launch/use.</p></section>
+
+<section><h2>Indicative procedure cost ranges</h2><p class="small">Approximate planning bands only, never official tariffs. CGHS/PM-JAY public rates are usually lower reference floors; private hospitals vary by city, tier and complexity.</p>
+<table><thead><tr><th>Procedure</th><th>Metro corporate</th><th>Tier-1 mid</th><th>Tier-2/3 mid</th></tr></thead><tbody id="procs"></tbody></table></section>
+
+<section><h2>Common rejection reasons — playbooks</h2><ul>
+<li><b>Room-rent proportionate deduction:</b> check limit, associated charges, exclusions.</li>
+<li><b>Non-payable consumables:</b> check rider, ask itemized breakup.</li>
+<li><b>Waiting period:</b> check CIS dates for PED/specific diseases.</li>
+<li><b>Non-disclosure:</b> compare proposal form vs medical history.</li>
+<li><b>Documents missing:</b> discharge summary, bills, receipts, reports.</li>
+<li><b>Sub-limit/co-pay:</b> disease caps and percentage sharing in wording.</li>
+<li><b>Non-network treatment:</b> reimbursement rates and co-pay may differ.</li>
+<li><b>Package exclusions:</b> confirm package inclusions in writing.</li></ul></section>
+
+<div class="ad">Ad slot placeholder — ads, if enabled later, stay away from bill results.</div>
+
+<section><h2>Trust & legal</h2>
+<p><b>About/Methodology:</b> deterministic rules in your browser; no AI reads your bill.</p>
+<p><b>Privacy:</b> zero-upload architecture, no bill storage, no session replay. Optional analytics only with consent and never bill data.</p>
+<p><b>Terms/Disclaimer:</b> educational checklist only; not legal/medical/financial advice; no outcome guarantee; verify with policy wording and official portals.</p>
+<p><b>Corrections/Takedown:</b> contact placeholder to be published by owner.</p>
+<p><b>Contact/Grievance:</b> placeholder — owner to add dedicated support email before launch.</p>
+<p><a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a></section>
+</main><footer>SahiBill — independent educational tool. Not affiliated with IRDAI, Bima Bharosa, any insurer, TPA or hospital.</footer>
+<script src="analytics.js"></script><script src="app.js"></script></body></html>
