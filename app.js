@@ -39,10 +39,75 @@ function calcCopay(){const bill=+$('pBill').value||0,copay=+$('pCopay').value||0
 function letter(){const type=$('letterType').value;const amt=money(lastQuestionable);const today=new Date().toLocaleDateString('en-IN');
  const bodies={hospital:`To,\nHospital Billing Desk\nDate: ${today}\nSubject: Request for itemized clarification of hospital bill\n\nDear Sir/Madam,\nPlease clarify the flagged items amounting to approximately ${amt}, including itemized breakup, dates, and supporting records. Please also confirm package inclusions and any arithmetic corrections.\n\nThank you.`,insurer:`To,\nInsurer/TPA Claims Team\nDate: ${today}\nSubject: Request for reconsideration of deductions\n\nDear Sir/Madam,\nPlease reconsider deductions of approximately ${amt} with clause-wise reasons and calculation sheet. Supporting documents are attached.\n\nThank you.`,bima:`Bima Bharosa Filing Summary\nDate: ${today}\nIssue: Deduction/rejection clarification pending. Amount in question approximately ${amt}. Insurer GRO complaint date and response to be filled by user. Request: clause-wise calculation and reconsideration.`,ombudsman:`Insurance Ombudsman Packet Checklist\n- Complaint form\n- Policy copy and CIS\n- Discharge summary and itemized bill\n- Deduction/rejection letter (${amt} in question)\n- GRO/Bima Bharosa correspondence\n- ID and bank details as required by official portal`};
  $('letterOut').value=bodies[type]}
-function clearAll(){document.querySelectorAll('input,textarea').forEach(e=>{if(e.type!=='button')e.value=''});$('rows').innerHTML='';$('flags').innerHTML='';$('score').innerHTML='';lastQuestionable=0;addRow()}
+function clearAll(){admD=null;disD=null;const so=$('stayOut');if(so)so.textContent='';const cp=$('calPanel');if(cp)cp.hidden=true;document.querySelectorAll('input,textarea').forEach(e=>{if(e.type!=='button')e.value=''});$('rows').innerHTML='';$('flags').innerHTML='';$('score').innerHTML='';lastQuestionable=0;addRow()}
 async function init(){try{NONPAY=await(await fetch('data/non_payable_items.json')).json();PROCS=await(await fetch('data/procedure_estimates_india.json')).json()}catch(e){}
- $('lookup').innerHTML=NONPAY.map(n=>`<tr><td>${esc(n.item)}</td><td>${esc(n.irdai_list_general)}</td><td>${esc(n.why_flagged)}</td></tr>`).join('');
+ renderLookup();
  $('procs').innerHTML=PROCS.map(p=>`<tr><td>${esc(p.procedure)}</td><td>${money(p.metro_corporate[0])}–${money(p.metro_corporate[1])}</td><td>${money(p.tier1_mid[0])}–${money(p.tier1_mid[1])}</td><td>${money(p.tier2_3_mid[0])}–${money(p.tier2_3_mid[1])}</td></tr>`).join('');
  addRow();addRow();addRow()}
-document.addEventListener('DOMContentLoaded',init);
+
+const PAID_ITEMS=[["Room Rent","Generally payable up to your room-rent limit; above the limit, proportionate deduction may apply to associated charges."],
+["Doctor Visit / Consultation","Generally payable during admission, subject to policy limits and room-rent proportionate deduction rules."],
+["Nursing Charges","Generally payable during admission, subject to policy wording and limits."],
+["Operation Theatre Charges","Generally payable for a covered procedure, subject to package terms and sub-limits."],
+["Surgeon Fee","Generally payable for a covered procedure, subject to package terms and sub-limits."],
+["Prescribed Medicines","Generally payable when prescribed and linked to the admission; keep prescriptions and pharmacy breakup."],
+["Diagnostic Tests","Generally payable when advised by the treating doctor and linked to the admission."],
+["ICU Charges","Generally payable up to the ICU/room limit in your policy wording."]];
+const DEPENDS_ITEMS=[["Ambulance Charges","May be covered up to a fixed limit in some policies; check the ambulance clause in your wording."],
+["Physiotherapy","May be covered during admission or under pre/post-hospitalization, depending on wording and doctor advice."],
+["Diet / Food Charges","Patient diet may be part of room charges in some policies; attendant food is generally not payable."],
+["Medical Equipment Rental","Coverage depends on policy wording, medical necessity and whether the item is reusable."],
+["Blood Charges","Processing charges may be payable; donor-related charges depend on policy wording."],
+["Implant / Stent","Generally linked to a covered procedure, but sub-limits and package terms may apply. Ask for implant sticker and MRP details."],
+["Day-care Procedure","Covered only if the procedure is in the policy day-care list or meets the minimum-hours condition."],
+["Alternative Treatment (AYUSH)","Coverage depends on policy wording, recognised institute and sub-limits."]];
+let lookupFilter='all';
+function lookupItems(){const paid=PAID_ITEMS.map(x=>({item:x[0],cat:'paid',badge:'Usually paid',detail:x[1]}));
+ const dep=DEPENDS_ITEMS.map(x=>({item:x[0],cat:'depends',badge:'Depends',detail:x[1]}));
+ const not=NONPAY.map(n=>({item:n.item,cat:'notpaid',badge:'Usually not paid',detail:n.why_flagged+' '+n.consumables_rider_note+' General list: '+n.irdai_list_general+'. Ask: '+n.what_to_ask_hospital}));
+ return[...paid,...not,...dep].sort((a,b)=>a.item.localeCompare(b.item))}
+function setFilter(f,btn){lookupFilter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));renderLookup()}
+function toggleDependsInfo(btn){const box=$('dependsInfo');box.hidden=!box.hidden;btn.setAttribute('aria-expanded',String(!box.hidden))}
+function toggleDetail(btn){const row=btn.closest('.itemwrap');const det=row.querySelector('.itemdetail');const open=det.hidden;
+ document.querySelectorAll('.itemdetail').forEach(d=>d.hidden=true);
+ document.querySelectorAll('.eyebtn').forEach(b=>{b.textContent='👁';b.setAttribute('aria-expanded','false')});
+ if(open){det.hidden=false;btn.textContent='🙈';btn.setAttribute('aria-expanded','true')}}
+function renderLookup(){const q=($('lookupSearch').value||'').toLowerCase();
+ const items=lookupItems().filter(x=>(lookupFilter==='all'||x.cat===lookupFilter)&&x.item.toLowerCase().includes(q));
+ $('lookup').innerHTML=items.length?items.map(x=>`<div class="itemwrap"><div class="itemrow"><span class="itemname">${esc(x.item)}</span><span class="badge ${x.cat}">${esc(x.badge)}</span><button type="button" class="eyebtn" aria-label="Show details for ${esc(x.item)}" aria-expanded="false" onclick="toggleDetail(this)">👁</button></div><div class="itemdetail" hidden>${esc(x.detail)}</div></div>`).join(''):'<div class="itemrow">No item found. Try another search.</div>'}
+// Admission / discharge calendar picker
+let admD=null,disD=null,pickWhich='adm';
+const fmtD=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'';
+const parseD=s=>{const m=String(s||'').trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);if(!m)return null;const d=new Date(+m[3],+m[2]-1,+m[1]);return(d.getFullYear()===+m[3]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[1])?d:null};
+function syncDates(){$('admDate').value=fmtD(admD);$('disDate').value=fmtD(disD);
+ if(admD&&disD){const nights=Math.round((disD-admD)/86400000);$('stayOut').textContent=`Stay: ${nights} night${nights===1?'':'s'} / ${nights+1} calendar day${nights===0?'':'s'} (${fmtD(admD)} to ${fmtD(disD)}).`}
+ else $('stayOut').textContent=admD||disD?'Select both admission and discharge dates to see stay duration.':''}
+function openPicker(which){pickWhich=which;const cur=(which==='adm'?admD:disD)||admD||new Date();
+ $('calTitle').textContent=which==='adm'?'Select admission date':'Select discharge date';
+ $('calMonth').innerHTML=['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=>`<option value="${i}"${i===cur.getMonth()?' selected':''}>${m}</option>`).join('');
+ $('calYear').value=cur.getFullYear();$('calSearch').value=fmtD(which==='adm'?admD:disD);$('calMsg').textContent='';
+ $('calPanel').hidden=false;renderCal()}
+function closePicker(){$('calPanel').hidden=true}
+function validPick(d){if(pickWhich==='adm'&&disD&&d>disD)return false;if(pickWhich==='dis'&&admD&&d<admD)return false;return true}
+function renderCal(){const y=+$('calYear').value||new Date().getFullYear(),m=+$('calMonth').value;
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let h='';
+ for(let i=0;i<first;i++)h+='<span class="blank"></span>';
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d);const sel=(admD&&dt.getTime()===admD.getTime())||(disD&&dt.getTime()===disD.getTime());
+  const inr=admD&&disD&&dt>admD&&dt<disD;
+  h+=`<button type="button" class="${sel?'sel':inr?'inrange':''}" ${validPick(dt)?'':'disabled'} onclick="pickDay(${y},${m},${d})">${d}</button>`}
+ $('calGrid').innerHTML=h}
+function pickDay(y,m,d){const dt=new Date(y,m,d);if(!validPick(dt)){$('calMsg').textContent='Discharge date admission se pehle nahi ho sakti.';return}
+ if(pickWhich==='adm')admD=dt;else disD=dt;syncDates();renderCal();
+ if(pickWhich==='adm'&&!disD)openPicker('dis');else closePicker()}
+function searchCal(){const dt=parseD($('calSearch').value);
+ if(!dt){$('calMsg').textContent='Sahi date likho: DD/MM/YYYY (jaise 20/12/2026).';return}
+ if(!validPick(dt)){$('calMsg').textContent='Discharge date admission se pehle nahi ho sakti.';return}
+ $('calMonth').value=dt.getMonth();$('calYear').value=dt.getFullYear();pickDay(dt.getFullYear(),dt.getMonth(),dt.getDate())}
+function typedDate(which){const el=$(which==='adm'?'admDate':'disDate');if(!el.value.trim()){if(which==='adm')admD=null;else disD=null;syncDates();return}
+ const dt=parseD(el.value);if(!dt){$('stayOut').textContent='Sahi date likho: DD/MM/YYYY.';return}
+ if(which==='adm'&&disD&&dt>disD){$('stayOut').textContent='Admission date discharge ke baad nahi ho sakti.';el.value=fmtD(admD);return}
+ if(which==='dis'&&admD&&dt<admD){$('stayOut').textContent='Discharge date admission se pehle nahi ho sakti.';el.value=fmtD(disD);return}
+ if(which==='adm')admD=dt;else disD=dt;syncDates()}
+
+document.addEventListener('DOMContentLoaded',()=>{init();$('admDate').addEventListener('change',()=>typedDate('adm'));$('disDate').addEventListener('change',()=>typedDate('dis'))});
 if(typeof module!=='undefined')module.exports={audit,esc};

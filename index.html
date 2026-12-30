@@ -21,7 +21,16 @@
 <label>Printed bill total ₹<input id="printedTotal" type="number"></label>
 <label>Consumables rider?<select id="rider"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Hospital network<select id="network"><option>Network</option><option>Non-network</option><option>Not sure</option></select></label>
-<label>Bill type<select id="billType"><option>Open bill</option><option>Package</option><option>Not sure</option></select></label></div>
+<label>Bill type<select id="billType"><option>Open bill</option><option>Package</option><option>Not sure</option></select></label>
+<label>Admission date<span class="datewrap"><input id="admDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><button type="button" class="secondary calbtn" aria-label="Open admission calendar" onclick="openPicker('adm')">📅</button></span></label>
+<label>Discharge date<span class="datewrap"><input id="disDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><button type="button" class="secondary calbtn" aria-label="Open discharge calendar" onclick="openPicker('dis')">📅</button></span></label></div>
+<div id="calPanel" class="calpanel" hidden>
+<div class="calhead"><b id="calTitle">Select date</b><button type="button" class="secondary" onclick="closePicker()">Done</button></div>
+<div class="calcontrols"><select id="calMonth" aria-label="Month" onchange="renderCal()"></select><input id="calYear" type="number" aria-label="Year" onchange="renderCal()"></div>
+<div class="calsearch"><input id="calSearch" type="text" inputmode="numeric" placeholder="Type date: DD/MM/YYYY" aria-label="Search date"><button type="button" onclick="searchCal()">Go</button></div>
+<div class="calweek"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+<div id="calGrid" class="calgrid"></div><p id="calMsg" class="small"></p></div>
+<p id="stayOut" class="small" aria-live="polite"></p>
 <button onclick="runAudit()">Check My Bill</button>
 <div class="score" id="score"></div><div id="flags"></div>
 <p class="small">Missing docs checklist: discharge summary, itemized final bill, receipts, policy/CIS, deduction letter, prescriptions/reports, implant sticker if applicable.</p></section>
@@ -44,9 +53,17 @@
 <textarea id="letterOut" rows="12"></textarea>
 <h3>Escalation path</h3><ol><li>Hospital billing desk</li><li>Insurer/TPA reconsideration</li><li>Insurer GRO (official grievance page)</li><li>Bima Bharosa after 14 days or unsatisfactory response</li><li>Insurance Ombudsman for eligible claims up to ₹50 lakh</li></ol></section>
 
-<section><h2>Non-payable item lookup</h2><input placeholder="Search gloves, cotton, PPE…" oninput="document.querySelectorAll('#lookup tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')">
-<table><thead><tr><th>Item</th><th>General list</th><th>Why flagged</th></tr></thead><tbody id="lookup"></tbody></table>
-<p class="small">General educational mapping; exact list and rider coverage depend on policy wording. Verify before launch/use.</p></section>
+<section><h2>Will insurance pay for this item?</h2>
+<input id="lookupSearch" placeholder="Search gloves, cotton, PPE…" aria-label="Search item" oninput="renderLookup()">
+<div class="chips" role="group" aria-label="Filter items">
+<button type="button" class="chip active" data-filter="all" onclick="setFilter('all',this)">All</button>
+<button type="button" class="chip" data-filter="paid" onclick="setFilter('paid',this)">Usually paid</button>
+<button type="button" class="chip" data-filter="notpaid" onclick="setFilter('notpaid',this)">Usually not paid</button>
+<span class="chipwrap"><button type="button" class="chip" data-filter="depends" onclick="setFilter('depends',this)">Depends</button><button type="button" class="infobtn" aria-label="What does Depends mean?" aria-expanded="false" onclick="toggleDependsInfo(this)">i</button></span>
+</div>
+<div id="dependsInfo" class="dependsinfo" hidden>Depends matlab: insurance is item ka paisa de bhi sakta hai, nahi bhi. Ye aapki policy, rider aur bill ki details par depend karta hai.</div>
+<div id="lookup" class="itemlist"></div>
+<p class="small">General educational mapping only; exact list, limits and rider coverage depend on your policy wording. Tap the eye button to see details.</p></section>
 
 <section><h2>Indicative procedure cost ranges</h2><p class="small">Approximate planning bands only, never official tariffs. CGHS/PM-JAY public rates are usually lower reference floors; private hospitals vary by city, tier and complexity.</p>
 <table><thead><tr><th>Procedure</th><th>Metro corporate</th><th>Tier-1 mid</th><th>Tier-2/3 mid</th></tr></thead><tbody id="procs"></tbody></table></section>
