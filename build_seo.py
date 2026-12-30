@@ -1,5 +1,5 @@
 import os,json
-BASE='https://vaseem241.github.io/sahibill/'
+BASE='https://vaseem241.github.io/billparakh/'
 TOPICS=[("non-payable-items-health-insurance","Non-payable items in health insurance","Gloves, cotton, PPE and other consumables are typically non-payable unless a rider applies. Check your CIS and ask for itemized breakup."),
 ("room-rent-proportionate-deduction","Room rent proportionate deduction explained","If actual room rent exceeds your limit, associated charges may reduce in the same proportion. Exclusions vary by wording."),
 ("health-claim-rejected-what-to-do","Health claim rejected — what to do","Get clause-wise reasons, then hospital clarification, insurer reconsideration, GRO, Bima Bharosa after 14 days, Ombudsman up to Rs 50 lakh."),
@@ -24,7 +24,7 @@ TOPICS=[("non-payable-items-health-insurance","Non-payable items in health insur
 ("miscellaneous-charges-hospital-bill","Miscellaneous charges in hospital bill","Vague lump sums should be broken into items before claim submission.")]
 os.makedirs('pages',exist_ok=True);urls=[BASE]
 for slug,title,body in TOPICS:
- html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — SahiBill</title><meta name="description" content="{body[:150]}"><link rel="canonical" href="{BASE}pages/{slug}.html"><link rel="stylesheet" href="../styles.css"></head><body><main><section><h1>{title}</h1><p>{body}</p><p>Use the free zero-upload <a href="../index.html">SahiBill checker</a> to flag possible issues in your own bill. Educational information only, not legal/medical/financial advice. Verify against policy wording and official portals.</p></section></main></body></html>"""
+ html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — BillParakh</title><meta name="description" content="{body[:150]}"><link rel="canonical" href="{BASE}pages/{slug}.html"><link rel="stylesheet" href="../styles.css"></head><body><main><section><h1>{title}</h1><p>{body}</p><p>Use the free zero-upload <a href="../index.html">BillParakh checker</a> to flag possible issues in your own bill. Educational information only, not legal/medical/financial advice. Verify against policy wording and official portals.</p></section></main></body></html>"""
  open(f'pages/{slug}.html','w').write(html);urls.append(BASE+'pages/'+slug+'.html')
 for p in ['privacy','about','terms','disclaimer','corrections','contact']:urls.append(BASE+p+'.html')
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(f'<url><loc>{u}</loc></url>' for u in urls)+'\n</urlset>\n'

@@ -24,7 +24,7 @@ function runAudit(){const s={roomLimit:+$('roomLimit').value||0,actualRoom:+$('a
  const res=audit(getRows(),s);lastQuestionable=res.questionable;
  $('score').innerHTML=`<div>Bill lines total<br><b>${money(res.sum)}</b></div><div>Questionable items<br><b>${money(res.questionable)}</b></div><div>Possible room-rent deduction<br><b>${money(res.roomDeduction)}</b></div><div>Flags<br><b>${res.flags.length}</b></div>`;
  $('flags').innerHTML=res.flags.length?res.flags.map(f=>`<div class="flag ${f.sev}"><b>${esc(f.sev)}: ${esc(f.title)}</b> ${f.amt?money(f.amt):''}<br>${esc(f.why)}<br><i>Ask: ${esc(f.ask)}</i></div>`).join(''):'<p>No red flags found in entered rows. This is not a guarantee of claim approval.</p>';
- if(window.sahibillTrack)sahibillTrack('audit_run',{});
+ if(window.billparakhTrack)billparakhTrack('audit_run',{});
 }
 function parsePaste(){const lines=$('paste').value.split('\n').filter(Boolean);$('rows').innerHTML='';
  lines.forEach(l=>{const nums=l.match(/[\d,]+(?:\.\d+)?/g)||[];const amt=nums.length?+nums[nums.length-1].replace(/,/g,''):0;const item=l.replace(/[\d,]+(?:\.\d+)?/g,'').replace(/\s+/g,' ').trim();if(item)addRow([item,1,amt,amt])});runAudit()}

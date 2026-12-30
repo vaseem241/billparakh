@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://vaseem241.github.io/sahibill/sitemap.xml
+Sitemap: https://vaseem241.github.io/billparakh/sitemap.xml
