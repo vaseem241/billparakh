@@ -3,7 +3,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 let NONPAY=[],PROCS=[],lastQuestionable=0;
 const SAMPLE=[["Room rent (3 days)",3,6000,18000],["Doctor visit",3,1500,4500],["Gloves",10,50,500],["PPE Kit",2,800,1600],["Cotton and gauze",1,900,900],["CBC test",1,600,600],["CBC test",1,600,600],["Miscellaneous charges",1,3500,3500],["Pharmacy",1,4200,4200],["Nursing charges",3,1000,3100]];
-function addRow(r=["",1,"",""]){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="it" value="${esc(r[0])}"></td><td><input class="qt" type="number" value="${esc(r[1])}"></td><td><input class="rt" type="number" value="${esc(r[2])}"></td><td><input class="am" type="number" value="${esc(r[3])}"></td><td><button class="secondary" onclick="this.closest('tr').remove()">✕</button></td>`;$('rows').appendChild(tr)}
+function addRow(r=["",1,"",""]){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="it" value="${esc(r[0])}"></td><td><input class="qt" type="number" value="${esc(r[1])}"></td><td><input class="rt" type="number" value="${esc(r[2])}"></td><td><input class="am" type="number" value="${esc(r[3])}"></td><td><button type="button" class="secondary removeRowBtn" aria-label="Remove row">✕</button></td>`;$('rows').appendChild(tr)}
 function getRows(){return[...document.querySelectorAll('#rows tr')].map(tr=>({item:tr.querySelector('.it').value.trim(),qty:+tr.querySelector('.qt').value||0,rate:+tr.querySelector('.rt').value||0,amount:+tr.querySelector('.am').value||0})).filter(r=>r.item)}
 function audit(rows,settings){const flags=[];let questionable=0;const seen={};
  rows.forEach(r=>{const low=r.item.toLowerCase();
@@ -74,7 +74,7 @@ function toggleDetail(btn){const row=btn.closest('.itemwrap');const det=row.quer
  if(open){det.hidden=false;btn.textContent='🙈';btn.setAttribute('aria-expanded','true')}}
 function renderLookup(){const q=($('lookupSearch').value||'').toLowerCase();
  const items=lookupItems().filter(x=>(lookupFilter==='all'||x.cat===lookupFilter)&&x.item.toLowerCase().includes(q));
- $('lookup').innerHTML=items.length?items.map(x=>`<div class="itemwrap"><div class="itemrow"><span class="itemname">${esc(x.item)}</span><span class="badge ${x.cat}">${esc(x.badge)}</span><button type="button" class="eyebtn" aria-label="Show details for ${esc(x.item)}" aria-expanded="false" onclick="toggleDetail(this)">👁</button></div><div class="itemdetail" hidden>${esc(x.detail)}</div></div>`).join(''):'<div class="itemrow">No item found. Try another search.</div>'}
+ $('lookup').innerHTML=items.length?items.map(x=>`<div class="itemwrap"><div class="itemrow"><span class="itemname">${esc(x.item)}</span><span class="badge ${x.cat}">${esc(x.badge)}</span><button type="button" class="eyebtn" aria-label="Show details for ${esc(x.item)}" aria-expanded="false">👁</button></div><div class="itemdetail" hidden>${esc(x.detail)}</div></div>`).join(''):'<div class="itemrow">No item found. Try another search.</div>'}
 // Admission / discharge calendar picker
 let admD=null,disD=null,pickWhich='adm';
 const fmtD=d=>d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear():'';
@@ -94,7 +94,7 @@ function renderCal(){const y=+$('calYear').value||new Date().getFullYear(),m=+$(
  for(let i=0;i<first;i++)h+='<span class="blank"></span>';
  for(let d=1;d<=days;d++){const dt=new Date(y,m,d);const sel=(admD&&dt.getTime()===admD.getTime())||(disD&&dt.getTime()===disD.getTime());
   const inr=admD&&disD&&dt>admD&&dt<disD;
-  h+=`<button type="button" class="${sel?'sel':inr?'inrange':''}" ${validPick(dt)?'':'disabled'} onclick="pickDay(${y},${m},${d})">${d}</button>`}
+  h+=`<button type="button" class="${sel?'sel':inr?'inrange':''}" ${validPick(dt)?'':'disabled'} data-day="${d}" data-month="${m}" data-year="${y}">${d}</button>`}
  $('calGrid').innerHTML=h}
 function pickDay(y,m,d){const dt=new Date(y,m,d);if(!validPick(dt)){$('calMsg').textContent='Discharge date admission se pehle nahi ho sakti.';return}
  if(pickWhich==='adm')admD=dt;else disD=dt;syncDates();renderCal();
@@ -109,5 +109,29 @@ function typedDate(which){const el=$(which==='adm'?'admDate':'disDate');if(!el.v
  if(which==='dis'&&admD&&dt<admD){$('stayOut').textContent='Discharge date admission se pehle nahi ho sakti.';el.value=fmtD(disD);return}
  if(which==='adm')admD=dt;else disD=dt;syncDates()}
 
-document.addEventListener('DOMContentLoaded',()=>{init();$('admDate').addEventListener('change',()=>typedDate('adm'));$('disDate').addEventListener('change',()=>typedDate('dis'))});
+function bindUI(){if(window.__billparakhBound)return;window.__billparakhBound=true;
+ const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
+ on('clearAllBtn','click',clearAll);
+ on('sampleBtn','click',()=>{$('rows').innerHTML='';SAMPLE.forEach(addRow);$('printedTotal').value=37500;runAudit()});
+ on('fileInput','change',e=>handleFile(e.target));
+ on('parsePasteBtn','click',parsePaste);
+ on('addRowBtn','click',()=>addRow());
+ on('closePickerBtn','click',closePicker);
+ on('calMonth','change',renderCal);on('calYear','change',renderCal);
+ on('searchCalBtn','click',searchCal);
+ on('runAuditBtn','click',runAudit);on('calcRoomBtn','click',calcRoom);on('calcCopayBtn','click',calcCopay);
+ on('letterBtn','click',letter);
+ on('copyLetterBtn','click',()=>{if(navigator.clipboard)navigator.clipboard.writeText($('letterOut').value)});
+ on('printBtn','click',()=>window.print());
+ on('lookupSearch','input',renderLookup);
+ on('dependsInfoBtn','click',e=>toggleDependsInfo(e.currentTarget));
+ document.querySelectorAll('[data-picker]').forEach(b=>b.addEventListener('click',()=>openPicker(b.dataset.picker)));
+ document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter,b)));
+ $('rows').addEventListener('click',e=>{const b=e.target.closest('.removeRowBtn');if(b)b.closest('tr').remove()});
+ $('lookup').addEventListener('click',e=>{const b=e.target.closest('.eyebtn');if(b)toggleDetail(b)});
+ $('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(b&&!b.disabled)pickDay(+b.dataset.year,+b.dataset.month,+b.dataset.day)});
+ $('admDate').addEventListener('change',()=>typedDate('adm'));
+ $('disDate').addEventListener('change',()=>typedDate('dis'));
+}
+document.addEventListener('DOMContentLoaded',()=>{bindUI();init()});
 if(typeof module!=='undefined')module.exports={audit,esc};

@@ -5,15 +5,15 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BillParakh","applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
 </head><body>
 <header><h1>BillParakh</h1><p>Hospital bill red-flag checker for Indian families. <b>Zero upload:</b> your bill is checked only in this browser. Works offline after loading — try airplane mode. Educational self-check only, not legal, medical or financial advice.</p>
-<button class="danger noprint" onclick="clearAll()">Clear All Data Now</button></header>
+<button type="button" id="clearAllBtn" class="danger noprint">Clear All Data Now</button></header>
 <main>
 <section><h2>1. Enter your bill</h2>
-<button onclick="document.getElementById('rows').innerHTML='';SAMPLE.forEach(addRow);document.getElementById('printedTotal').value=37500;runAudit()">Try Sample Fictional Bill</button>
-<p><label>PDF or photo (read locally, 15 MB cap)<input type="file" accept=".pdf,image/*" onchange="handleFile(this)"></label><span id="fileStatus" class="small"></span></p>
+<button type="button" id="sampleBtn">Try Sample Fictional Bill</button>
+<p><label>PDF or photo (read locally, 15 MB cap)<input id="fileInput" type="file" accept=".pdf,image/*"></label><span id="fileStatus" class="small"></span></p>
 <label>Paste bill rows<textarea id="paste" rows="5" placeholder="Gloves 500&#10;CBC test 600"></textarea></label>
-<button class="secondary" onclick="parsePaste()">Use pasted rows</button>
+<button type="button" id="parsePasteBtn" class="secondary">Use pasted rows</button>
 <table><thead><tr><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Amount ₹</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-<button class="secondary" onclick="addRow()">+ Add row</button></section>
+<button type="button" id="addRowBtn" class="secondary">+ Add row</button></section>
 
 <section><h2>2. Policy quick settings</h2><div class="grid">
 <label>Room rent limit ₹/day<input id="roomLimit" type="number" value="4000"></label>
@@ -22,44 +22,44 @@
 <label>Consumables rider?<select id="rider"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Hospital network<select id="network"><option>Network</option><option>Non-network</option><option>Not sure</option></select></label>
 <label>Bill type<select id="billType"><option>Open bill</option><option>Package</option><option>Not sure</option></select></label>
-<label>Admission date<span class="datewrap"><input id="admDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><button type="button" class="secondary calbtn" aria-label="Open admission calendar" onclick="openPicker('adm')">📅</button></span></label>
-<label>Discharge date<span class="datewrap"><input id="disDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><button type="button" class="secondary calbtn" aria-label="Open discharge calendar" onclick="openPicker('dis')">📅</button></span></label></div>
+<label>Admission date<span class="datewrap"><input id="admDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><button type="button" class="secondary calbtn" aria-label="Open admission calendar" data-picker="adm">📅</button></span></label>
+<label>Discharge date<span class="datewrap"><input id="disDate" type="text" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"><button type="button" class="secondary calbtn" aria-label="Open discharge calendar" data-picker="dis">📅</button></span></label></div>
 <div id="calPanel" class="calpanel" hidden>
-<div class="calhead"><b id="calTitle">Select date</b><button type="button" class="secondary" onclick="closePicker()">Done</button></div>
-<div class="calcontrols"><select id="calMonth" aria-label="Month" onchange="renderCal()"></select><input id="calYear" type="number" aria-label="Year" onchange="renderCal()"></div>
-<div class="calsearch"><input id="calSearch" type="text" inputmode="numeric" placeholder="Type date: DD/MM/YYYY" aria-label="Search date"><button type="button" onclick="searchCal()">Go</button></div>
+<div class="calhead"><b id="calTitle">Select date</b><button type="button" id="closePickerBtn" class="secondary">Done</button></div>
+<div class="calcontrols"><select id="calMonth" aria-label="Month"></select><input id="calYear" type="number" aria-label="Year"></div>
+<div class="calsearch"><input id="calSearch" type="text" inputmode="numeric" placeholder="Type date: DD/MM/YYYY" aria-label="Search date"><button type="button" id="searchCalBtn">Go</button></div>
 <div class="calweek"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
 <div id="calGrid" class="calgrid"></div><p id="calMsg" class="small"></p></div>
 <p id="stayOut" class="small" aria-live="polite"></p>
-<button onclick="runAudit()">Check My Bill</button>
+<button type="button" id="runAuditBtn">Check My Bill</button>
 <div class="score" id="score"></div><div id="flags"></div>
 <p class="small">Missing docs checklist: discharge summary, itemized final bill, receipts, policy/CIS, deduction letter, prescriptions/reports, implant sticker if applicable.</p></section>
 
 <section><h2>Room-rent proportionate deduction calculator</h2><div class="grid">
 <label>Eligible limit ₹<input id="cLimit" type="number" value="4000"></label><label>Actual rent ₹<input id="cActual" type="number" value="6000"></label>
 <label>Associated charges ₹<input id="cAssoc" type="number" value="54000"></label><label>Excluded items ₹<input id="cExcl" type="number" value="0"></label></div>
-<button onclick="calcRoom()">Calculate</button><p id="roomOut"></p></section>
+<button type="button" id="calcRoomBtn">Calculate</button><p id="roomOut"></p></section>
 
 <section><h2>Co-pay / sub-limit / deductible estimator</h2><div class="grid">
 <label>Bill ₹<input id="pBill" type="number" value="100000"></label><label>Co-pay %<input id="pCopay" type="number" value="10"></label>
 <label>Sub-limit ₹ (0 = none)<input id="pSub" type="number" value="0"></label><label>Deductible ₹<input id="pDed" type="number" value="0"></label></div>
-<button onclick="calcCopay()">Estimate</button><p id="copayOut"></p></section>
+<button type="button" id="calcCopayBtn">Estimate</button><p id="copayOut"></p></section>
 
 <section><h2>Dispute letter generator</h2>
 <label>Letter type<select id="letterType"><option value="hospital">Hospital billing clarification</option><option value="insurer">Insurer/TPA reconsideration</option><option value="bima">Bima Bharosa summary</option><option value="ombudsman">Ombudsman packet checklist</option></select></label>
-<button onclick="letter()">Generate letter</button>
-<button class="secondary" onclick="navigator.clipboard.writeText(document.getElementById('letterOut').value)">Copy</button>
-<button class="secondary" onclick="window.print()">Print / Save PDF</button>
+<button type="button" id="letterBtn">Generate letter</button>
+<button type="button" id="copyLetterBtn" class="secondary">Copy</button>
+<button type="button" id="printBtn" class="secondary">Print / Save PDF</button>
 <textarea id="letterOut" rows="12"></textarea>
 <h3>Escalation path</h3><ol><li>Hospital billing desk</li><li>Insurer/TPA reconsideration</li><li>Insurer GRO (official grievance page)</li><li>Bima Bharosa after 14 days or unsatisfactory response</li><li>Insurance Ombudsman for eligible claims up to ₹50 lakh</li></ol></section>
 
 <section><h2>Will insurance pay for this item?</h2>
-<input id="lookupSearch" placeholder="Search gloves, cotton, PPE…" aria-label="Search item" oninput="renderLookup()">
+<input id="lookupSearch" placeholder="Search gloves, cotton, PPE…" aria-label="Search item" >
 <div class="chips" role="group" aria-label="Filter items">
-<button type="button" class="chip active" data-filter="all" onclick="setFilter('all',this)">All</button>
-<button type="button" class="chip" data-filter="paid" onclick="setFilter('paid',this)">Usually paid</button>
-<button type="button" class="chip" data-filter="notpaid" onclick="setFilter('notpaid',this)">Usually not paid</button>
-<span class="chipwrap"><button type="button" class="chip" data-filter="depends" onclick="setFilter('depends',this)">Depends</button><button type="button" class="infobtn" aria-label="What does Depends mean?" aria-expanded="false" onclick="toggleDependsInfo(this)">i</button></span>
+<button type="button" class="chip active" data-filter="all">All</button>
+<button type="button" class="chip" data-filter="paid">Usually paid</button>
+<button type="button" class="chip" data-filter="notpaid">Usually not paid</button>
+<span class="chipwrap"><button type="button" class="chip" data-filter="depends">Depends</button><button type="button" id="dependsInfoBtn" class="infobtn" aria-label="What does Depends mean?" aria-expanded="false" aria-controls="dependsInfo">i</button></span>
 </div>
 <div id="dependsInfo" class="dependsinfo" hidden>Depends matlab: insurance is item ka paisa de bhi sakta hai, nahi bhi. Ye aapki policy, rider aur bill ki details par depend karta hai.</div>
 <div id="lookup" class="itemlist"></div>
