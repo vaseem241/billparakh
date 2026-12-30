@@ -1,4 +1,4 @@
-name: Build, QA and deploy SahiBill to GitHub Pages
+name: Build, QA and deploy BillParakh to GitHub Pages
 on:
   push:
     branches: [main]
