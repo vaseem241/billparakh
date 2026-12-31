@@ -40,7 +40,7 @@ function calcCopay(){const bill=+$('pBill').value||0,copay=+$('pCopay').value||0
 function letter(){const type=$('letterType').value;const amt=money(lastQuestionable);const today=new Date().toLocaleDateString('en-IN');
  const bodies={hospital:`To,\nHospital Billing Desk\nDate: ${today}\nSubject: Request for itemized clarification of hospital bill\n\nDear Sir/Madam,\nPlease clarify the flagged items amounting to approximately ${amt}, including itemized breakup, dates, and supporting records. Please also confirm package inclusions and any arithmetic corrections.\n\nThank you.`,insurer:`To,\nInsurer/TPA Claims Team\nDate: ${today}\nSubject: Request for reconsideration of deductions\n\nDear Sir/Madam,\nPlease reconsider deductions of approximately ${amt} with clause-wise reasons and calculation sheet. Supporting documents are attached.\n\nThank you.`,bima:`Bima Bharosa Filing Summary\nDate: ${today}\nIssue: Deduction/rejection clarification pending. Amount in question approximately ${amt}. Insurer GRO complaint date and response to be filled by user. Approach Bima Bharosa after 2 weeks without resolution, or if unhappy with insurer's reply. Request: clause-wise calculation and reconsideration.`,ombudsman:`Insurance Ombudsman Packet Checklist\n- Complaint form\n- Policy copy and CIS\n- Discharge summary and itemized bill\n- Deduction/rejection letter (${amt} in question)\n- GRO/Bima Bharosa correspondence\n- ID and bank details as required by official portal`};
  $('letterOut').value=bodies[type]}
-function clearAll(){insurerPage=1;admD=null;disD=null;const so=$('stayOut');if(so)so.textContent='';const cp=$('calPanel');if(cp)cp.hidden=true;document.querySelectorAll('input,textarea').forEach(e=>{if(e.type!=='button')e.value=''});$('rows').innerHTML='';if(typeof renderInsurers==='function')renderInsurers();$('flags').innerHTML='';$('score').innerHTML='';lastQuestionable=0;addRow()}
+function clearAll(){insurerPage=1;admD=null;disD=null;const so=$('stayOut');if(so)so.textContent='';const cp=$('calPanel');if(cp)cp.hidden=true;document.querySelectorAll('input,textarea').forEach(e=>{if(e.type!=='button')e.value=''});$('rows').innerHTML='';if(typeof renderInsurers==='function')renderInsurers();closeAllInfo(null);$('flags').innerHTML='';$('score').innerHTML='';lastQuestionable=0;addRow()}
 async function init(){try{NONPAY=await(await fetch('data/non_payable_items.json')).json();PROCS=await(await fetch('data/procedure_estimates_india.json')).json();INSURERS=await(await fetch('data/insurer_grievance_directory.json')).json()}catch(e){}
  renderLookup();renderInsurers();
  $('procs').innerHTML=PROCS.map(p=>`<tr><td>${esc(p.procedure)}</td><td>${money(p.metro_corporate[0])}–${money(p.metro_corporate[1])}</td><td>${money(p.tier1_mid[0])}–${money(p.tier1_mid[1])}</td><td>${money(p.tier2_3_mid[0])}–${money(p.tier2_3_mid[1])}</td></tr>`).join('');
@@ -68,7 +68,9 @@ function lookupItems(){const paid=PAID_ITEMS.map(x=>({item:x[0],cat:'paid',badge
  const not=NONPAY.map(n=>({item:n.item,cat:'notpaid',badge:'Usually not paid',detail:n.why_flagged+' '+n.consumables_rider_note+' General list: '+n.irdai_list_general+'. Ask: '+n.what_to_ask_hospital}));
  return[...paid,...not,...dep].sort((a,b)=>a.item.localeCompare(b.item))}
 function setFilter(f,btn){lookupFilter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));renderLookup()}
-function toggleDependsInfo(btn){const box=$('dependsInfo');box.hidden=!box.hidden;btn.setAttribute('aria-expanded',String(!box.hidden))}
+function closeAllInfo(except){document.querySelectorAll('.jargoninfo').forEach(b=>{if(b!==except)b.hidden=true});document.querySelectorAll('.jargonbtn').forEach(b=>{if(!except||b.getAttribute('aria-controls')!==except.id)b.setAttribute('aria-expanded','false')});const d=$('dependsInfo');if(d&&d!==except){d.hidden=true;const db=$('dependsInfoBtn');if(db)db.setAttribute('aria-expanded','false')}}
+function toggleJargon(btn){const box=$(btn.getAttribute('aria-controls'));if(!box)return;const open=box.hidden;closeAllInfo(box);box.hidden=!open;btn.setAttribute('aria-expanded',String(open))}
+function toggleDependsInfo(btn){const box=$('dependsInfo');const open=box.hidden;closeAllInfo(box);box.hidden=!open;btn.setAttribute('aria-expanded',String(open))}
 function toggleDetail(btn){const row=btn.closest('.itemwrap');const det=row.querySelector('.itemdetail');const open=det.hidden;
  document.querySelectorAll('#lookup .itemdetail').forEach(d=>d.hidden=true);
  document.querySelectorAll('#lookup .eyebtn').forEach(b=>{b.textContent='👁';b.setAttribute('aria-expanded','false')});
@@ -155,6 +157,7 @@ function bindUI(){if(window.__billparakhBound)return;window.__billparakhBound=tr
  on('lookupSearch','input',renderLookup);
  on('insurerSearch','input',()=>{insurerPage=1;renderInsurers()});
  on('dependsInfoBtn','click',e=>toggleDependsInfo(e.currentTarget));
+ document.addEventListener('click',e=>{const b=e.target.closest('.jargonbtn');if(b){e.preventDefault();toggleJargon(b)}});
  document.querySelectorAll('[data-picker]').forEach(b=>b.addEventListener('click',()=>openPicker(b.dataset.picker)));
  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter,b)));
  $('rows').addEventListener('click',e=>{const b=e.target.closest('.removeRowBtn');if(b)b.closest('tr').remove()});
