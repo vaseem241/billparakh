@@ -1,7 +1,8 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-let NONPAY=[],PROCS=[],INSURERS=[],lastQuestionable=0;
+let NONPAY=[],PROCS=[],INSURERS=[],lastQuestionable=0,insurerPage=1;
+const INSURERS_PER_PAGE=5;
 const SAMPLE=[["Room rent (3 days)",3,6000,18000],["Doctor visit",3,1500,4500],["Gloves",10,50,500],["PPE Kit",2,800,1600],["Cotton and gauze",1,900,900],["CBC test",1,600,600],["CBC test",1,600,600],["Miscellaneous charges",1,3500,3500],["Pharmacy",1,4200,4200],["Nursing charges",3,1000,3100]];
 function addRow(r=["",1,"",""]){const tr=document.createElement('tr');tr.innerHTML=`<td><input class="it" value="${esc(r[0])}"></td><td><input class="qt" type="number" value="${esc(r[1])}"></td><td><input class="rt" type="number" value="${esc(r[2])}"></td><td><input class="am" type="number" value="${esc(r[3])}"></td><td><button type="button" class="secondary removeRowBtn" aria-label="Remove row">✕</button></td>`;$('rows').appendChild(tr)}
 function getRows(){return[...document.querySelectorAll('#rows tr')].map(tr=>({item:tr.querySelector('.it').value.trim(),qty:+tr.querySelector('.qt').value||0,rate:+tr.querySelector('.rt').value||0,amount:+tr.querySelector('.am').value||0})).filter(r=>r.item)}
@@ -39,7 +40,7 @@ function calcCopay(){const bill=+$('pBill').value||0,copay=+$('pCopay').value||0
 function letter(){const type=$('letterType').value;const amt=money(lastQuestionable);const today=new Date().toLocaleDateString('en-IN');
  const bodies={hospital:`To,\nHospital Billing Desk\nDate: ${today}\nSubject: Request for itemized clarification of hospital bill\n\nDear Sir/Madam,\nPlease clarify the flagged items amounting to approximately ${amt}, including itemized breakup, dates, and supporting records. Please also confirm package inclusions and any arithmetic corrections.\n\nThank you.`,insurer:`To,\nInsurer/TPA Claims Team\nDate: ${today}\nSubject: Request for reconsideration of deductions\n\nDear Sir/Madam,\nPlease reconsider deductions of approximately ${amt} with clause-wise reasons and calculation sheet. Supporting documents are attached.\n\nThank you.`,bima:`Bima Bharosa Filing Summary\nDate: ${today}\nIssue: Deduction/rejection clarification pending. Amount in question approximately ${amt}. Insurer GRO complaint date and response to be filled by user. Approach Bima Bharosa after 2 weeks without resolution, or if unhappy with insurer's reply. Request: clause-wise calculation and reconsideration.`,ombudsman:`Insurance Ombudsman Packet Checklist\n- Complaint form\n- Policy copy and CIS\n- Discharge summary and itemized bill\n- Deduction/rejection letter (${amt} in question)\n- GRO/Bima Bharosa correspondence\n- ID and bank details as required by official portal`};
  $('letterOut').value=bodies[type]}
-function clearAll(){admD=null;disD=null;const so=$('stayOut');if(so)so.textContent='';const cp=$('calPanel');if(cp)cp.hidden=true;document.querySelectorAll('input,textarea').forEach(e=>{if(e.type!=='button')e.value=''});$('rows').innerHTML='';if(typeof renderInsurers==='function')renderInsurers();$('flags').innerHTML='';$('score').innerHTML='';lastQuestionable=0;addRow()}
+function clearAll(){insurerPage=1;admD=null;disD=null;const so=$('stayOut');if(so)so.textContent='';const cp=$('calPanel');if(cp)cp.hidden=true;document.querySelectorAll('input,textarea').forEach(e=>{if(e.type!=='button')e.value=''});$('rows').innerHTML='';if(typeof renderInsurers==='function')renderInsurers();$('flags').innerHTML='';$('score').innerHTML='';lastQuestionable=0;addRow()}
 async function init(){try{NONPAY=await(await fetch('data/non_payable_items.json')).json();PROCS=await(await fetch('data/procedure_estimates_india.json')).json();INSURERS=await(await fetch('data/insurer_grievance_directory.json')).json()}catch(e){}
  renderLookup();renderInsurers();
  $('procs').innerHTML=PROCS.map(p=>`<tr><td>${esc(p.procedure)}</td><td>${money(p.metro_corporate[0])}–${money(p.metro_corporate[1])}</td><td>${money(p.tier1_mid[0])}–${money(p.tier1_mid[1])}</td><td>${money(p.tier2_3_mid[0])}–${money(p.tier2_3_mid[1])}</td></tr>`).join('');
@@ -76,14 +77,32 @@ function renderLookup(){const q=($('lookupSearch').value||'').toLowerCase();
  const items=lookupItems().filter(x=>(lookupFilter==='all'||x.cat===lookupFilter)&&x.item.toLowerCase().includes(q));
  $('lookup').innerHTML=items.length?items.map(x=>`<div class="itemwrap"><div class="itemrow"><span class="itemname">${esc(x.item)}</span><span class="badge ${x.cat}">${esc(x.badge)}</span><button type="button" class="eyebtn" aria-label="Show details for ${esc(x.item)}" aria-expanded="false">👁</button></div><div class="itemdetail" hidden>${esc(x.detail)}</div></div>`).join(''):'<div class="itemrow">No item found. Try another search.</div>'}
 
-function renderInsurers(){const el=$('insurerDirectory');if(!el)return;const q=(($('insurerSearch')||{}).value||'').toLowerCase();
+function renderInsurers(){const el=$('insurerDirectory');if(!el)return;const q=(($('insurerSearch')||{}).value||'').trim().toLowerCase();
  const rows=INSURERS.filter(r=>r.insurer.toLowerCase().includes(q));
- el.innerHTML=rows.length?rows.map(r=>{
+ const totalPages=Math.max(1,Math.ceil(rows.length/INSURERS_PER_PAGE));
+ if(insurerPage>totalPages)insurerPage=totalPages;
+ if(insurerPage<1)insurerPage=1;
+ const start=(insurerPage-1)*INSURERS_PER_PAGE;
+ const pageRows=rows.slice(start,start+INSURERS_PER_PAGE);
+ el.innerHTML=pageRows.length?pageRows.map(r=>{
   const verified=r.verification_status==='verified';
   const portal=r.gro_portal_url?`<a href="${esc(r.gro_portal_url)}" target="_blank" rel="noopener noreferrer">Official grievance page</a>`:'Use insurer official grievance page';
   const email=r.gro_email?r.gro_email.split(';').map(e=>`<a href="mailto:${esc(e.trim())}">${esc(e.trim())}</a>`).join(', '):'—';
   const src=r.source_url?` · <a href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">Source</a>`:'';
-  return `<div class="itemwrap"><div class="itemrow"><span class="itemname">${esc(r.insurer)}</span><span class="badge ${verified?'paid':'depends'}">${verified?'Verified '+esc(r.last_verified):'Check official page'}</span></div><div class="itemdetail" style="display:block">${portal}<br>GRO email: ${email}<br>Helpline: ${esc(r.helpline||'—')}${src}</div></div>`}).join(''):'<div class="itemrow">No insurer found. Try another search.</div>'}
+  return `<div class="itemwrap"><div class="itemrow"><span class="itemname">${esc(r.insurer)}</span><span class="badge ${verified?'paid':'depends'}">${verified?'Verified '+esc(r.last_verified):'Check official page'}</span></div><div class="itemdetail">${portal}<br>GRO email: ${email}<br>Helpline: ${esc(r.helpline||'—')}${src}</div></div>`}).join(''):'<div class="itemrow">No insurer found. Try another search.</div>';
+ const showing=$('insurerShowing');
+ if(showing)showing.textContent=rows.length?`Showing ${start+1}–${start+pageRows.length} of ${rows.length} insurer${rows.length===1?'':'s'}`:'Showing 0 insurers';
+ const pager=$('insurerPager');
+ if(pager){
+  if(totalPages<=1){pager.innerHTML=''}
+  else{
+   let h=`<button type="button" class="secondary pagebtn" data-page="${insurerPage-1}" ${insurerPage===1?'disabled':''} aria-label="Previous page">‹ Previous</button>`;
+   for(let i=1;i<=totalPages;i++)h+=`<button type="button" class="secondary pagebtn${i===insurerPage?' active':''}" data-page="${i}" ${i===insurerPage?'aria-current="page"':''} aria-label="Page ${i}">${i}</button>`;
+   h+=`<button type="button" class="secondary pagebtn" data-page="${insurerPage+1}" ${insurerPage===totalPages?'disabled':''} aria-label="Next page">Next ›</button>`;
+   pager.innerHTML=h;
+  }
+ }
+}
 
 // Admission / discharge calendar picker
 let admD=null,disD=null,pickWhich='adm';
@@ -134,12 +153,13 @@ function bindUI(){if(window.__billparakhBound)return;window.__billparakhBound=tr
  on('copyLetterBtn','click',()=>{if(navigator.clipboard)navigator.clipboard.writeText($('letterOut').value)});
  on('printBtn','click',()=>window.print());
  on('lookupSearch','input',renderLookup);
- on('insurerSearch','input',renderInsurers);
+ on('insurerSearch','input',()=>{insurerPage=1;renderInsurers()});
  on('dependsInfoBtn','click',e=>toggleDependsInfo(e.currentTarget));
  document.querySelectorAll('[data-picker]').forEach(b=>b.addEventListener('click',()=>openPicker(b.dataset.picker)));
  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter,b)));
  $('rows').addEventListener('click',e=>{const b=e.target.closest('.removeRowBtn');if(b)b.closest('tr').remove()});
  $('lookup').addEventListener('click',e=>{const b=e.target.closest('.eyebtn');if(b)toggleDetail(b)});
+ const ip=$('insurerPager');if(ip)ip.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b&&!b.disabled){insurerPage=+b.dataset.page;renderInsurers()}});
  $('calGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-day]');if(b&&!b.disabled)pickDay(+b.dataset.year,+b.dataset.month,+b.dataset.day)});
  $('admDate').addEventListener('change',()=>typedDate('adm'));
  $('disDate').addEventListener('change',()=>typedDate('dis'));
