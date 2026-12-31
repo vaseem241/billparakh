@@ -2,8 +2,8 @@ import os,json
 BASE='https://vaseem241.github.io/billparakh/'
 TOPICS=[("non-payable-items-health-insurance","Non-payable items in health insurance","Gloves, cotton, PPE and other consumables are typically non-payable unless a rider applies. Check your CIS and ask for itemized breakup."),
 ("room-rent-proportionate-deduction","Room rent proportionate deduction explained","If actual room rent exceeds your limit, associated charges may reduce in the same proportion. Exclusions vary by wording."),
-("health-claim-rejected-what-to-do","Health claim rejected — what to do","Get clause-wise reasons, then hospital clarification, insurer reconsideration, GRO, Bima Bharosa after 14 days, Ombudsman up to Rs 50 lakh."),
-("bima-bharosa-complaint-guide","Bima Bharosa complaint guide","Escalate after insurer GRO response or 14 days. Keep policy, bill, discharge summary and rejection letter ready."),
+("health-claim-rejected-what-to-do","Health claim rejected — what to do","Get clause-wise reasons, then hospital clarification, insurer reconsideration, GRO, Bima Bharosa after 2 weeks without resolution, Ombudsman up to Rs 50 lakh."),
+("bima-bharosa-complaint-guide","Bima Bharosa complaint guide","Escalate after 2 weeks without resolution, or if unhappy with insurer's reply. Keep policy, bill, discharge summary and rejection letter ready."),
 ("insurance-ombudsman-guide","Insurance Ombudsman guide","Eligible claims up to Rs 50 lakh. Use official Council portal and attach complete correspondence."),
 ("consumables-rider-health-insurance","Consumables rider — is it worth checking","A rider may cover non-payable consumables. Compare premium and wording before deciding."),
 ("duplicate-charges-hospital-bill","Duplicate charges in hospital bill","Same test/item repeated may be genuine or duplicate. Verify dates with discharge summary."),
